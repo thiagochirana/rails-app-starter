@@ -1,0 +1,33 @@
+<aside
+  data-sidebar-toggle-target="sidebar"
+  data-turbo="false"
+  class="bg-white text-slate-800 w-64 min-h-screen p-4
+         fixed md:static z-40 top-0 left-0
+         transform md:transform-none transition-transform duration-300
+         -translate-x-full md:translate-x-0
+         flex flex-col justify-between shadow-md"
+>
+  <div>
+    <!-- Sidebar close btn -->
+    <div class="flex justify-end mb-4 md:hidden">
+      <button
+        data-sidebar-toggle-target="closeButton"
+        data-action="click->sidebar-toggle#toggle"
+        class="p-2 text-white bg-slate-600 rounded-full"
+      >
+        <%= heroicon("x-mark", options: { class: "w-5 h-5" }) %>
+      </button>
+    </div>
+    <nav class="space-y-2">
+      <%= safe_join(items) %>
+      <%= safe_join(menus) %>
+    </nav>
+  </div>
+  <!-- Logout button -->
+  <div class="mt-6 rounded-md">
+    <%= button_to helpers.session_path, method: :delete, class: "w-full text-left flex items-center gap-2 px-3 py-1 rounded-md hover:bg-slate-600 transition-colors text-sm text-slate-400 cursor-pointer hover:text-white" do %>
+      <%= heroicon("arrow-left-on-rectangle", options: { class: "w-5 h-5" }) %>
+      <span>Sair do Sistema</span>
+    <% end %>
+  </div>
+</aside>

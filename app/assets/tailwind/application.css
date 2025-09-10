@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Estilo base compartilhado */
+.btn {
+    @apply w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 inline-block font-medium cursor-pointer transition-all duration-100;
+  }
+  
+  /* Variações */
+  .primary {
+    @apply bg-slate-600 text-white hover:bg-slate-800 focus-visible:outline-slate-600;
+  }
+  
+  .secondary {
+    @apply bg-white text-gray-800 hover:bg-gray-100 focus-visible:outline-gray-500;
+  }
+  
+  .danger {
+    @apply bg-red-500 text-white hover:bg-red-700 focus-visible:outline-red-700;
+  }
+  
+  .green {
+    @apply bg-green-500 text-white hover:bg-green-700 focus-visible:outline-green-700;
+  }
+  
+  .black {
+    @apply bg-black text-white hover:bg-gray-800 focus-visible:outline-gray-800;
+  }
+  
+  .orange {
+    @apply bg-orange-500 text-white hover:bg-orange-700 focus-visible:outline-orange-700;
+  }
+  
+  .white {
+    @apply bg-white text-gray-800 hover:bg-gray-100 focus-visible:outline-gray-500;
+  }

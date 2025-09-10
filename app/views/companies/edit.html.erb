@@ -1,0 +1,10 @@
+<% content_for :title, "Editar empresa" %>
+
+<div class="md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Editar empresa</h1>
+
+  <%= render "form", company: @company %>
+
+  <%= link_to "Mostrar empresa", @company, class: "btn secondary" %>
+  <%= link_to "Voltar para empresas", companies_path, class: "btn white" %>
+</div>

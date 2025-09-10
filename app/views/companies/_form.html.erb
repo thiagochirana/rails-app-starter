@@ -1,0 +1,27 @@
+<%= form_with(model: company, class: "contents", builder: MainFormBuilder) do |form| %>
+  <%= render Ui::RecordErrorComponent.new(company) %>
+
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :email %>
+    <%= form.text_field :email %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :telephone %>
+    <%= form.telephone_field :telephone %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :cnpj %>
+    <%= form.cnpj_field :cnpj %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit %>
+  </div>
+<% end %>

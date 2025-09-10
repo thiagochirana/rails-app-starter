@@ -1,0 +1,41 @@
+<% content_for :title, "Companies" %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl">Suas empresas</h1>
+    <%= link_to "Nova empresa", new_company_path, class: "btn primary" %>
+  </div>
+
+  <div id="companies" class="min-w-full divide-y divide-gray-200 space-y-5">
+    <% if @kept_companies.any? %>
+      <% @kept_companies.each do |company| %>
+        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
+          <%= render Ui::CardComponent.new do %>
+            <%= render company %>
+            <%= link_to "Show", company, class: "btn white" %>
+            <%= link_to "Edit", edit_company_path(company), class: "btn white" %>
+            <%= button_to "Destroy", company, method: :delete, class: "btn danger", data: { turbo_confirm: "Are you sure?" } %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">Nenhuma empresa encontrada.</p>
+    <% end %>
+
+    <% if @discarded_companies.any? %>
+      <% @discarded_companies.each do |company| %>
+        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
+          <%= render Ui::CardComponent.new do %>
+            <%= render company %>
+
+            <%= link_to "Show", company, class: "btn white" %>
+            <%= link_to "Edit", edit_company_path(company), class: "btn white" %>
+            <%= button_to "Destroy", company, method: :delete, class: "btn danger", data: { turbo_confirm: "Are you sure?" } %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">Nenhuma empresa descartada encontrada.</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="z-50"> <!-- Sidebar -->
+  <!-- Sidebar open btn -->
+  <button
+    data-sidebar-toggle-target="openButton"
+    data-action="click->sidebar-toggle#toggle"
+    class="fixed left-0 top-1/3 -translate-y-1/2 -translate-x-2 z-50 bg-white text-slate-600 shadow-md w-12 h-12 rounded-r-full flex items-center justify-center md:hidden"
+  >
+    <%= heroicon("chevron-right") %>
+  </button>
+  <!-- Sidebar content -->
+  <%= render Sidebar::MainComponent.new do |main| %>
+    <% main.with_item(title: "Dashboard", path: root_path, icon: 'presentation-chart-line') %>
+    <%# main.with_item(title: "Empresas", path: companies_path, icon: 'building-office-2') %>
+    <% main.with_menu(title: 'Interno') do |menu| %>
+      <% menu.with_item(title: "Usuários", path: root_path, icon: "users") %>
+    <% end %>
+
+    <% main.with_menu(title:"Teste") do |menu| %>
+      <% menu.with_submenu(title: 'Admin', icon: 'users') do |sub| %>
+        <% sub.with_item(title: 'Itens', path: root_path, icon: 'cog') %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div> <!-- End Sidebar -->
